@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For smooth page transitions and micro-interactions"
+  "recharts": "For visualizing tax summaries and IRPEF brackets"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For Zod schema validation in forms"
+  "date-fns": "For formatting Italian dates"
+  "react-dropzone": "For the drag-and-drop document upload area"
+  "lucide-react": "For beautiful consistent icons"
+
+notes:
+  - Application uses Italian language for all UI elements
+  - Hooks are imported directly from @workspace/api-client-react
+  - wouter is used for routing, Link components act as a tags directly

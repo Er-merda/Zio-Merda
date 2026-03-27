@@ -1,22 +1,29 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Modello 730 Tax Application API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: documents
+    description: Document management
+  - name: expenses
+    description: Expense management
+  - name: calculator
+    description: Tax calculation
+  - name: users
+    description: User profile
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +31,289 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /documents:
+    get:
+      operationId: listDocuments
+      tags: [documents]
+      summary: List all documents
+      responses:
+        "200":
+          description: List of documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Document"
+    post:
+      operationId: createDocument
+      tags: [documents]
+      summary: Upload and create a new document
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDocumentRequest"
+      responses:
+        "201":
+          description: Document created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+
+  /documents/{id}:
+    get:
+      operationId: getDocument
+      tags: [documents]
+      summary: Get a specific document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Document found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateDocument
+      tags: [documents]
+      summary: Update a document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDocumentRequest"
+      responses:
+        "200":
+          description: Document updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Document"
+    delete:
+      operationId: deleteDocument
+      tags: [documents]
+      summary: Delete a document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /documents/{id}/ocr:
+    post:
+      operationId: runOcr
+      tags: [documents]
+      summary: Run OCR on a document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OCR result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OcrResult"
+
+  /expenses:
+    get:
+      operationId: listExpenses
+      tags: [expenses]
+      summary: List all expenses
+      responses:
+        "200":
+          description: List of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Expense"
+    post:
+      operationId: createExpense
+      tags: [expenses]
+      summary: Create a new expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExpenseRequest"
+      responses:
+        "201":
+          description: Expense created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+
+  /expenses/{id}:
+    get:
+      operationId: getExpense
+      tags: [expenses]
+      summary: Get a specific expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Expense found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+    put:
+      operationId: updateExpense
+      tags: [expenses]
+      summary: Update an expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateExpenseRequest"
+      responses:
+        "200":
+          description: Expense updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+    delete:
+      operationId: deleteExpense
+      tags: [expenses]
+      summary: Delete an expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /expenses/{id}/validate:
+    post:
+      operationId: validateExpense
+      tags: [expenses]
+      summary: Validate expense fiscal eligibility
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationResult"
+
+  /calculator/summary:
+    get:
+      operationId: getTaxSummary
+      tags: [calculator]
+      summary: Get full tax calculation summary
+      responses:
+        "200":
+          description: Tax summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxSummary"
+
+  /calculator/export-pdf:
+    post:
+      operationId: exportPdf
+      tags: [calculator]
+      summary: Generate PDF export of the tax summary
+      responses:
+        "200":
+          description: PDF generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportResult"
+
+  /user-profile:
+    get:
+      operationId: getUserProfile
+      tags: [users]
+      summary: Get user profile and tax settings
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    put:
+      operationId: updateUserProfile
+      tags: [users]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserProfileRequest"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +324,405 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+        fileName:
+          type: string
+        fileType:
+          type: string
+          enum: [image, pdf]
+        fileData:
+          type: string
+          description: Base64 encoded file data
+        category:
+          type: string
+        ocrText:
+          type: string
+          nullable: true
+        ocrConfidence:
+          type: number
+          nullable: true
+        status:
+          type: string
+          enum: [pending, ocr_processing, ocr_done, verified, error]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fileName
+        - fileType
+        - fileData
+        - category
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateDocumentRequest:
+      type: object
+      properties:
+        fileName:
+          type: string
+        fileType:
+          type: string
+          enum: [image, pdf]
+        fileData:
+          type: string
+          description: Base64 encoded file data
+        category:
+          type: string
+      required:
+        - fileName
+        - fileType
+        - fileData
+        - category
+
+    UpdateDocumentRequest:
+      type: object
+      properties:
+        category:
+          type: string
+        status:
+          type: string
+
+    OcrResult:
+      type: object
+      properties:
+        documentId:
+          type: integer
+        rawText:
+          type: string
+        confidence:
+          type: number
+        extractedAmount:
+          type: number
+          nullable: true
+        extractedDate:
+          type: string
+          nullable: true
+        extractedDescription:
+          type: string
+          nullable: true
+        extractedCodiceFiscale:
+          type: string
+          nullable: true
+        keywords:
+          type: array
+          items:
+            type: string
+      required:
+        - documentId
+        - rawText
+        - confidence
+        - keywords
+
+    Expense:
+      type: object
+      properties:
+        id:
+          type: integer
+        documentId:
+          type: integer
+          nullable: true
+        category:
+          type: string
+        subcategory:
+          type: string
+          nullable: true
+        description:
+          type: string
+        amount:
+          type: number
+        expenseDate:
+          type: string
+          nullable: true
+        codiceFiscale:
+          type: string
+          nullable: true
+        ocrAmount:
+          type: number
+          nullable: true
+        ocrDescription:
+          type: string
+          nullable: true
+        validationStatus:
+          type: string
+          enum: [pending, valid, invalid, warning]
+        validationMessage:
+          type: string
+          nullable: true
+        fiscalType:
+          type: string
+          enum: [detraibile, deducibile, non_valido, da_verificare]
+          nullable: true
+        deductibleAmount:
+          type: number
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - category
+        - description
+        - amount
+        - validationStatus
+        - createdAt
+        - updatedAt
+
+    CreateExpenseRequest:
+      type: object
+      properties:
+        documentId:
+          type: integer
+          nullable: true
+        category:
+          type: string
+        subcategory:
+          type: string
+          nullable: true
+        description:
+          type: string
+        amount:
+          type: number
+        expenseDate:
+          type: string
+          nullable: true
+        codiceFiscale:
+          type: string
+          nullable: true
+        ocrAmount:
+          type: number
+          nullable: true
+        ocrDescription:
+          type: string
+          nullable: true
+      required:
+        - category
+        - description
+        - amount
+
+    UpdateExpenseRequest:
+      type: object
+      properties:
+        category:
+          type: string
+        subcategory:
+          type: string
+          nullable: true
+        description:
+          type: string
+        amount:
+          type: number
+        expenseDate:
+          type: string
+          nullable: true
+        codiceFiscale:
+          type: string
+          nullable: true
+
+    ValidationResult:
+      type: object
+      properties:
+        expenseId:
+          type: integer
+        isValid:
+          type: boolean
+        fiscalType:
+          type: string
+          enum: [detraibile, deducibile, non_valido, da_verificare]
+        deductibleAmount:
+          type: number
+        maxLimit:
+          type: number
+          nullable: true
+        percentage:
+          type: number
+          nullable: true
+        message:
+          type: string
+        ocrMismatch:
+          type: boolean
+        ocrMismatchDetails:
+          type: string
+          nullable: true
+      required:
+        - expenseId
+        - isValid
+        - fiscalType
+        - deductibleAmount
+        - message
+        - ocrMismatch
+
+    TaxSummary:
+      type: object
+      properties:
+        redditoLordo:
+          type: number
+        irpefLorda:
+          type: number
+        totaleDetrazioni:
+          type: number
+        totaleDeduzioni:
+          type: number
+        redditoImponibile:
+          type: number
+        irpefNetta:
+          type: number
+        creditoRimborso:
+          type: number
+        categorySummaries:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategorySummary"
+        totalExpenses:
+          type: integer
+        validExpenses:
+          type: integer
+      required:
+        - redditoLordo
+        - irpefLorda
+        - totaleDetrazioni
+        - totaleDeduzioni
+        - redditoImponibile
+        - irpefNetta
+        - creditoRimborso
+        - categorySummaries
+        - totalExpenses
+        - validExpenses
+
+    CategorySummary:
+      type: object
+      properties:
+        category:
+          type: string
+        categoryLabel:
+          type: string
+        totalAmount:
+          type: number
+        deductibleAmount:
+          type: number
+        expenseCount:
+          type: integer
+        fiscalType:
+          type: string
+      required:
+        - category
+        - categoryLabel
+        - totalAmount
+        - deductibleAmount
+        - expenseCount
+        - fiscalType
+
+    ExportResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        pdfData:
+          type: string
+          description: Base64 encoded PDF data
+        fileName:
+          type: string
+      required:
+        - success
+        - pdfData
+        - fileName
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+          nullable: true
+        cognome:
+          type: string
+          nullable: true
+        codiceFiscale:
+          type: string
+          nullable: true
+        annoFiscale:
+          type: integer
+        redditoLavoro:
+          type: number
+          nullable: true
+        redditoAffitti:
+          type: number
+          nullable: true
+        redditoAltro:
+          type: number
+          nullable: true
+        email:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - annoFiscale
+        - createdAt
+        - updatedAt
+
+    UpdateUserProfileRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          nullable: true
+        cognome:
+          type: string
+          nullable: true
+        codiceFiscale:
+          type: string
+          nullable: true
+        annoFiscale:
+          type: integer
+        redditoLavoro:
+          type: number
+          nullable: true
+        redditoAffitti:
+          type: number
+          nullable: true
+        redditoAltro:
+          type: number
+          nullable: true
+        email:
+          type: string
+          nullable: true

@@ -1,0 +1,198 @@
+Obiettivo
+Crea un’applicazione web/mobile completa per il calcolo del modello 730 (Italia, anno fiscale 2025), che consenta agli utenti di caricare documenti (scontrini, fatture, certificazioni), estrarre automaticamente i dati tramite OCR (Tesseract), verificare la correttezza delle informazioni inserite e calcolare in modo accurato imposte, detrazioni e deduzioni.
+L’app deve essere progettata per essere:
+Semplice da usare
+Precisa fiscalmente
+Sicura e conforme alle normative
+Adatta anche a utenti non esperti
+Integra OCR utilizzando: 👉 https://github.com/tesseract-ocr/tesseract
+
+⚙️ Funzionalità principali
+📤 1. Caricamento documenti
+Consentire upload di:
+Immagini (JPG, PNG)
+PDF
+Il caricamento deve avvenire cliccando su un’icona (non su “sfoglia”)
+Mostrare anteprima immediata del documento
+Associare ogni documento a una categoria fiscale
+
+🔍 2. OCR e riconoscimento automatico
+Integra Tesseract OCR per estrarre:
+Importi (€)
+Descrizione spesa
+Data
+Codice fiscale (se presente)
+Mostrare il testo estratto accanto all’immagine
+Evidenziare parole chiave rilevanti
+
+🔎 3. Inserimento manuale + verifica
+Per ogni documento:
+L’utente inserisce manualmente:
+Nome della spesa
+Importo
+👉 L’app deve:
+Confrontare OCR vs dati inseriti
+Se coincidono → salvare
+Se NON coincidono → mostrare errore chiaro
+Esempi errori:
+“Importo non corrispondente”
+“Descrizione incoerente con il documento”
+
+🚨 4. Validazione fiscale intelligente
+Implementare un sistema che:
+Analizza il testo OCR con regex (esempio):  farmaco|medicinale|ticket|visita|analisi|OTC              
+Confronta con regole fiscali ufficiali
+Determina se la spesa è:
+Detraibile
+Deducibile
+Non valida
+👉 Se errore:
+Documento non coerente con categoria → errore
+Spesa non detraibile → errore con spiegazione
+
+🧠 5. Classificazione automatica
+Categorie principali:
+📁 Documenti di reddito
+Certificazione Unica (CU)
+Redditi da affitto
+Fabbricati
+Terreni
+Redditi esteri
+💸 Spese detraibili/deducibili
+Spese sanitarie
+Mutuo prima casa
+Assicurazioni
+Istruzione
+Spese sportive figli
+Veterinarie
+Contributi previdenziali
+Colf/badanti
+Bonus edilizi
+Affitti
+Donazioni
+👉 Possibilità di modifica manuale
+
+📊 6. Calcolo automatico 730
+Implementare:
+Aliquote IRPEF aggiornate
+Detrazioni e deduzioni
+Limiti per categoria
+Aggiornamento in tempo reale
+Output:
+Totali per categoria
+Totale complessivo
+
+📂 7. Archivio documenti
+Sezione dedicata (separata dalla dashboard)
+Permette di:
+Visualizzare documenti caricati
+Aprire immagini/PDF
+Verificare OCR vs input
+Modificare dati
+
+📑 8. Sezione Riepilogo 730
+Pagina separata
+Mostra:
+Tutte le categorie
+Totali
+Documenti associati
+Visualizzazione immagini inclusa
+
+💾 9. Salvataggio dati
+Database persistente
+L’utente può:
+Tornare e continuare
+NON inserire dati di esempio
+Salvare solo dati utente reali
+
+📤 10. Esportazione
+Generare PDF riepilogativo
+Invio via email
+
+🔐 11. Sicurezza e privacy
+Protezione dati sensibili
+Nessuna condivisione senza consenso
+Gestione sicura dei documenti
+
+🏛️ 12. Integrazione normativa automatica (fondamentale)
+L’app deve:
+Scaricare e aggiornare automaticamente regolamenti ufficiali dell’Agenzia delle Entrate
+Integrare:
+Regole aggiornate del modello 730
+Codici oneri (Quadro E, codici 1–99)
+Limiti di detrazione/deduzione
+Utilizzare:
+API ufficiali (se disponibili)
+Oppure scraping controllato di documentazione pubblica
+Aggiornare periodicamente le regole fiscali
+👉 Obiettivo:
+Calcoli sempre corretti
+Nessun errore fiscale
+Allineamento continuo con normativa italiana
+
+🎨 13. UX/UI
+Interfaccia semplice e guidata:
+Caricamento
+OCR
+Inserimento manuale
+Verifica
+Salvataggio
+Design pulito e responsive
+Errori chiari e spiegati
+
+
+🚀 Obiettivo finale
+Un’app che:
+Legge automaticamente documenti
+Verifica i dati con l’utente
+Controlla validità fiscale
+Classifica automaticamente le spese
+Calcola il 730 in modo preciso
+Permette revisione completa con accesso ai documenti
+
+💡 Extra (opzionali ma consigliati)
+Percentuale affidabilità OCR
+Suggerimenti automatici
+Correzione manuale testo OCR
+Alert su errori fiscali
+15. Supporto utenti e FAQ (assistenza integrata)
+Implementare un sistema completo di supporto per aiutare gli utenti in caso di dubbi, errori o difficoltà durante la compilazione del 730.
+📚 FAQ (Domande frequenti)
+Creare una sezione FAQ organizzata per categorie:
+Spese sanitarie
+Mutui
+Redditi
+Errori comuni
+Detrazioni e deduzioni
+Ogni domanda deve avere:
+Risposta semplice e comprensibile
+Esempi pratici
+Barra di ricerca per trovare rapidamente le risposte
+Aggiornamento automatico in base alle normative fiscali
+
+🤖 Assistenza intelligente
+Integrare un sistema di assistenza (chat o AI) che:
+Risponde in tempo reale alle domande degli utenti
+Aiuta a capire errori e segnalazioni
+Suggerisce come correggere i dati inseriti
+Collegamento diretto alle regole fiscali aggiornate
+
+🆘 Supporto per errori
+Quando l’utente riceve un errore:
+Mostrare:
+Spiegazione chiara del problema
+Possibile soluzione
+Pulsante “Hai bisogno di aiuto?” che:
+Apre FAQ correlate
+Oppure chat di assistenza
+
+📩 Contatto diretto (opzionale)
+Possibilità di:
+Inviare richiesta supporto via email
+Allegare documenti
+Tracciamento delle richieste
+
+🎯 Obiettivo
+Ridurre errori dell’utente
+Rendere l’app utilizzabile anche senza conoscenze fiscali
+Dare supporto immediato e chiaro in ogni fase

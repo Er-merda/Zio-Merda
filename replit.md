@@ -2,7 +2,7 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript. This is a complete **Modello 730** Italian tax return application for fiscal year 2025.
 
 ## Stack
 
@@ -14,83 +14,91 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Database**: PostgreSQL + Drizzle ORM
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- **Build**: esbuild (ESM bundle)
+- **Frontend**: React + Vite + Tailwind + shadcn/ui
+- **OCR**: Tesseract.js (Italian + English)
+
+## Application Features
+
+- **Document upload**: Drag-and-drop JPG/PNG/PDF upload with base64 storage
+- **OCR processing**: Tesseract.js extracts amounts, dates, codice fiscale, keywords
+- **Manual input + verification**: Compares OCR data vs user input, shows mismatch errors
+- **Fiscal validation**: Italian 2025 tax rules — detrazioni (19%), deduzioni, IRPEF brackets
+- **Category system**: 20+ fiscal categories (spese sanitarie, mutuo, assicurazioni, etc.)
+- **730 calculator**: IRPEF calculation (23%/35%/43%) with deductions
+- **Document archive**: View/manage all uploaded documents
+- **Tax summary**: Full riepilogo with per-category totals
+- **PDF export**: Downloadable summary report
+- **User profile**: Personal data and income settings
+- **FAQ & Help**: Built-in guidance for Italian tax users
 
 ## Structure
 
 ```text
 artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
-│   ├── api-spec/           # OpenAPI spec + Orval codegen config
-│   ├── api-client-react/   # Generated React Query hooks
-│   ├── api-zod/            # Generated Zod schemas from OpenAPI
-│   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
+├── artifacts/
+│   ├── api-server/             # Express API server
+│   │   └── src/
+│   │       ├── lib/
+│   │       │   ├── fiscal-rules.ts    # Italian 2025 IRPEF rules
+│   │       │   └── ocr-service.ts     # Tesseract.js OCR
+│   │       └── routes/
+│   │           ├── documents.ts       # Document CRUD + OCR
+│   │           ├── expenses.ts        # Expense CRUD + validation
+│   │           ├── calculator.ts      # Tax summary + PDF export
+│   │           └── user-profile.ts    # User profile
+│   └── modello730/             # React + Vite frontend
+│       └── src/
+│           ├── pages/
+│           │   ├── Dashboard.tsx
+│           │   ├── Upload.tsx        # Drag-and-drop upload
+│           │   ├── OcrVerify.tsx     # OCR vs manual comparison
+│           │   ├── Expenses.tsx      # Expense list + validation
+│           │   ├── Archive.tsx       # Document archive
+│           │   ├── Summary.tsx       # Riepilogo 730
+│           │   ├── Profile.tsx       # User profile
+│           │   └── Faq.tsx           # FAQ & support
+│           └── components/
+│               └── layout/AppLayout.tsx
+├── lib/
+│   ├── api-spec/               # OpenAPI 3.1 spec
+│   ├── api-client-react/       # Generated React Query hooks
+│   ├── api-zod/                # Generated Zod schemas
+│   └── db/
+│       └── src/schema/
+│           ├── documents.ts
+│           ├── expenses.ts
+│           └── user_profiles.ts
+└── scripts/
 ```
 
-## TypeScript & Composite Projects
+## API Endpoints
 
-Every package extends `tsconfig.base.json` which sets `composite: true`. The root `tsconfig.json` lists all packages as project references. This means:
+All under `/api`:
 
-- **Always typecheck from the root** — run `pnpm run typecheck` (which runs `tsc --build --emitDeclarationOnly`). This builds the full dependency graph so that cross-package imports resolve correctly. Running `tsc` inside a single package will fail if its dependencies haven't been built yet.
-- **`emitDeclarationOnly`** — we only emit `.d.ts` files during typecheck; actual JS bundling is handled by esbuild/tsx/vite...etc, not `tsc`.
-- **Project references** — when package A depends on package B, A's `tsconfig.json` must list B in its `references` array. `tsc --build` uses this to determine build order and skip up-to-date packages.
+- `GET/POST /documents` — list/upload documents
+- `GET/PUT/DELETE /documents/:id` — get/update/delete document
+- `POST /documents/:id/ocr` — run Tesseract OCR
+- `GET/POST /expenses` — list/create expenses
+- `GET/PUT/DELETE /expenses/:id` — manage expenses
+- `POST /expenses/:id/validate` — fiscal validation
+- `GET /calculator/summary` — full 730 tax summary
+- `POST /calculator/export-pdf` — export summary
+- `GET/PUT /user-profile` — user data
 
-## Root Scripts
+## Fiscal Rules (2025)
 
-- `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
-- `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
+- Spese sanitarie: 19% detraibile, franchigia €129.11
+- Mutuo prima casa: 19% detraibile, max €4000
+- Assicurazioni vita: 19%, max €530
+- Spese sportive figli: 19%, max €210
+- Veterinarie: 19%, max €550, franchigia €129.11
+- Contributi previdenziali: 100% deducibili
+- IRPEF brackets: 23% ≤28k, 35% 28k-50k, 43% >50k
 
-## Packages
+## Development
 
-### `artifacts/api-server` (`@workspace/api-server`)
-
-Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
-
-- Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
-
-### `lib/db` (`@workspace/db`)
-
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
-
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
-
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
-
-### `lib/api-spec` (`@workspace/api-spec`)
-
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
-
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
-
-Run codegen: `pnpm --filter @workspace/api-spec run codegen`
-
-### `lib/api-zod` (`@workspace/api-zod`)
-
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
-
-### `lib/api-client-react` (`@workspace/api-client-react`)
-
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+- `pnpm --filter @workspace/api-server run dev` — API server
+- `pnpm --filter @workspace/modello730 run dev` — Frontend
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate API client
+- `pnpm --filter @workspace/db run push` — push DB schema
