@@ -2,7 +2,7 @@ import { Router, type IRouter } from "express";
 import { db } from "@workspace/db";
 import { expensesTable } from "@workspace/db/schema";
 import { eq } from "drizzle-orm";
-import { getRuleForCategory, calculateDeductibleAmount } from "../lib/fiscal-rules.js";
+import { getRuleForCategory, calculateDeductibleAmount, validateDocumentCategory, getSubcategoryByKey } from "../lib/fiscal-rules.js";
 
 const router: IRouter = Router();
 
@@ -152,6 +152,19 @@ router.post("/:id/validate", async (req, res) => {
     const [expense] = await db.select().from(expensesTable).where(eq(expensesTable.id, id));
     if (!expense) return res.status(404).json({ error: "not_found", message: "Spesa non trovata" });
 
+    const { documentsTable } = await import("@workspace/db/schema");
+    let ocrText = "";
+    let ocrKeywords: string[] = [];
+
+    if (expense.documentId) {
+      const [doc] = await db.select().from(documentsTable).where(eq(documentsTable.id, expense.documentId));
+      if (doc?.ocrText) {
+        ocrText = doc.ocrText;
+      }
+    }
+    if (expense.ocrDescription) ocrText = ocrText || expense.ocrDescription;
+
+    const sub = getSubcategoryByKey(expense.category);
     const rule = getRuleForCategory(expense.category);
 
     let isValid = false;
@@ -165,43 +178,59 @@ router.post("/:id/validate", async (req, res) => {
       const diff = Math.abs(expense.ocrAmount - expense.amount);
       if (diff > 0.5) {
         ocrMismatch = true;
-        ocrMismatchDetails = `OCR rileva €${expense.ocrAmount.toFixed(2)} ma è stato inserito €${expense.amount.toFixed(2)}`;
+        ocrMismatchDetails = `Importo non corrispondente: OCR rileva €${expense.ocrAmount.toFixed(2)} ma è stato inserito €${expense.amount.toFixed(2)}. Verifica lo scontrino o la fattura.`;
       }
     }
 
+    let categoryValidation = { isCorrectCategory: true, severity: "ok" as "ok" | "warning" | "error", message: "", suggestedCategory: undefined as string | undefined };
+    if (ocrText && ocrText.length > 20) {
+      categoryValidation = validateDocumentCategory(expense.category, ocrText, ocrKeywords);
+    }
+
     if (!rule) {
-      message = "Categoria non riconosciuta — verifica manualmente";
+      message = "Categoria non riconosciuta nel sistema fiscale — verifica manualmente";
       fiscalType = "da_verificare";
-    } else {
+    } else if (categoryValidation.severity === "error" && !categoryValidation.isCorrectCategory) {
+      isValid = false;
+      fiscalType = rule.fiscalType;
+      deductibleAmount = 0;
+      message = categoryValidation.message;
+    } else if (rule.fiscalType === "non_valido") {
+      isValid = false;
+      fiscalType = "non_valido";
+      message = "Questa voce è un documento di reddito, non una spesa detraibile";
+    } else if (rule.franchise && expense.amount <= rule.franchise) {
+      isValid = false;
+      fiscalType = rule.fiscalType;
+      message = `Importo inferiore alla franchigia di €${rule.franchise.toFixed(2)} — la spesa non è detraibile finché non supera la soglia annuale`;
+    } else if (ocrMismatch) {
+      isValid = false;
       fiscalType = rule.fiscalType;
       deductibleAmount = calculateDeductibleAmount(expense.amount, rule);
-
-      if (rule.fiscalType === "non_valido") {
-        isValid = false;
-        message = "Questa voce è un documento di reddito, non una spesa detraibile";
-      } else if (rule.maxAmount && expense.amount > rule.maxAmount) {
-        isValid = true;
+      message = ocrMismatchDetails!;
+    } else {
+      isValid = true;
+      fiscalType = rule.fiscalType;
+      if (rule.maxAmount && expense.amount > rule.maxAmount) {
         deductibleAmount = calculateDeductibleAmount(rule.maxAmount, rule);
-        message = `Limite massimo superato: il limite per questa categoria è €${rule.maxAmount.toFixed(2)}. Importo detraibile calcolato sul massimo.`;
-      } else if (rule.franchise && expense.amount <= rule.franchise) {
-        isValid = false;
-        message = `Importo inferiore alla franchigia di €${rule.franchise.toFixed(2)} — non detraibile`;
+        const tipo = rule.fiscalType === "detraibile" ? "detrazione" : "deduzione";
+        message = `Limite massimo superato (€${rule.maxAmount.toFixed(2)}). ${tipo} calcolata sul massimo: €${deductibleAmount.toFixed(2)}`;
       } else {
-        isValid = !ocrMismatch;
-        message = ocrMismatch
-          ? `Importo non corrispondente con il documento OCR`
-          : `Spesa ${rule.fiscalType} al ${rule.percentage}% — importo ${rule.fiscalType === "detraibile" ? "detrazione" : "deduzione"}: €${deductibleAmount.toFixed(2)}`;
+        deductibleAmount = calculateDeductibleAmount(expense.amount, rule);
+        const tipo = rule.fiscalType === "detraibile" ? "Detrazione" : "Deduzione";
+        const pct = rule.percentage || 0;
+        message = `✅ ${tipo} del ${pct}% — risparmio fiscale: €${deductibleAmount.toFixed(2)}`;
+        if (categoryValidation.severity === "warning") {
+          message += ` ⚠️ ${categoryValidation.message}`;
+        }
+        if (sub?.requiresTracciabilita) {
+          message += ` — Ricorda: il pagamento deve essere tracciabile (no contanti).`;
+        }
       }
     }
 
     await db.update(expensesTable)
-      .set({
-        validationStatus: isValid ? "valid" : "invalid",
-        validationMessage: message,
-        fiscalType,
-        deductibleAmount,
-        updatedAt: new Date(),
-      })
+      .set({ validationStatus: isValid ? "valid" : "invalid", validationMessage: message, fiscalType, deductibleAmount, updatedAt: new Date() })
       .where(eq(expensesTable.id, id));
 
     res.json({
@@ -214,6 +243,9 @@ router.post("/:id/validate", async (req, res) => {
       message,
       ocrMismatch,
       ocrMismatchDetails,
+      categoryCheck: categoryValidation,
+      requiredDocs: sub?.requiredDocs || [],
+      quadro730: sub?.quadro730 || rule?.quadro730 || null,
     });
   } catch (err) {
     req.log.error({ err }, "Error validating expense");

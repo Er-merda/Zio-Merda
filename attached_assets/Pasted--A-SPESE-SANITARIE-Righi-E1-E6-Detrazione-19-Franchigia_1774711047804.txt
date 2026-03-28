@@ -1,0 +1,155 @@
+🏥 A. SPESE SANITARIE (Righi E1–E6)
+Detrazione: 19%
+Franchigia: 129,11 €
+🔹 Sottocategorie COMPLETE
+Spese mediche generiche (medico di base)
+Prestazioni specialistiche
+Prestazioni chirurgiche
+Ricoveri ospedalieri
+Analisi, indagini radiologiche e diagnostiche
+Terapie (fisiche, riabilitative, ecc.)
+Cure termali (con prescrizione)
+Farmaci (con scontrino parlante)
+Dispositivi medici con marcatura CE
+Protesi sanitarie
+Occhiali e lenti correttive
+Apparecchi acustici
+Dispositivi per disabilità (carrozzine, sollevatori)
+Spese per patologie esenti
+Spese sanitarie sostenute all’estero
+Spese per familiari non a carico con patologie esenti
+Spese rateizzate anni precedenti
+Veicoli per disabili
+Cani guida per non vedenti
+🔹 Spese DEDUCIBILI (collegate)
+Spese mediche e assistenza specifica per disabili
+Assistenza infermieristica e riabilitativa
+📌 Fonte normativa: elenco ufficiale Agenzia Entrate
+🏠 B. CASA E IMMOBILI
+🔹 Mutui (Righi E7–E10)
+Interessi mutuo acquisto abitazione principale
+Interessi mutuo altri immobili
+Interessi mutuo costruzione abitazione principale
+Interessi mutuo ristrutturazione
+Spese accessorie mutuo
+Spese intermediazione immobiliare
+🔹 Bonus edilizi (Sezione III)
+Ristrutturazioni edilizie (50%)
+Interventi antisismici (sismabonus)
+Risparmio energetico (ecobonus)
+Superbonus
+Installazione impianti (es. colonnine ricarica)
+Eliminazione barriere architettoniche
+Recupero patrimonio edilizio
+🔹 Bonus collegati
+Bonus mobili ed elettrodomestici
+Bonus verde (giardini, terrazzi)
+🏠 C. AFFITTI (Sezione V)
+Canoni locazione abitazione principale
+Canoni a canone concordato
+Affitti studenti universitari fuori sede
+Affitti lavoratori trasferiti
+Affitti giovani under 31
+👨‍👩‍👧 D. FAMIGLIA A CARICO
+🔹 Detrazioni familiari
+Figli a carico
+Figli disabili
+Coniuge a carico
+Altri familiari a carico
+🔹 Spese collegate ai familiari
+Spese sanitarie
+Spese istruzione
+Spese sportive
+Spese universitarie
+Spese affitto studenti
+🎓 E. ISTRUZIONE
+Scuola infanzia
+Scuola primaria
+Scuola secondaria
+Università pubbliche
+Università private
+Master e corsi post-laurea
+Conservatori e istituti musicali
+Asili nido
+Spese per disturbi specifici dell’apprendimento (DSA)
+Mensa scolastica
+⚽ F. SPORT E ATTIVITÀ FIGLI
+Iscrizione associazioni sportive
+Palestre
+Piscine
+Corsi sportivi riconosciuti
+🛡️ G. ASSICURAZIONI
+Polizze vita
+Polizze infortuni
+Polizze non autosufficienza
+Polizze rischio morte o invalidità grave
+🧾 H. CONTRIBUTI PREVIDENZIALI (DEDUCIBILI)
+Contributi INPS obbligatori
+Contributi volontari
+Previdenza complementare
+Casse professionali
+Contributi colf e badanti
+Fondi sanitari integrativi
+❤️ I. DONAZIONI (EROGAZIONI LIBERALI)
+ONLUS
+APS
+ETS
+Organizzazioni di volontariato
+Fondazioni culturali/scientifiche
+Istituzioni religiose
+Partiti politici
+ONG
+🚆 L. TRASPORTI
+Abbonamenti trasporto pubblico locale
+Abbonamenti regionali
+Abbonamenti ferroviari nazionali
+⚰️ M. SPESE FUNEBRI
+Servizi funebri
+Onoranze funebri
+Trasporto salma
+Sepoltura o cremazione
+🐾 N. SPESE VETERINARIE
+Visite veterinarie
+Interventi chirurgici animali
+Farmaci veterinari
+🧩 O. ALTRE DETRAZIONI E CASI PARTICOLARI
+Spese assistenza personale (non autosufficienti)
+Spese per addetti assistenza
+Spese per cani guida
+Riscatto laurea
+Infrastrutture ricarica veicoli elettrici
+IVA acquisto abitazione classe A/B
+Spese per barriere architettoniche
+Spese per strumenti tecnologici disabili
+🔹 3. REGOLE GENERALI (IMPORTANTISSIME)
+💳 Tracciabilità
+Obbligatoria per detrazione 19%
+Eccezioni:
+Farmaci
+Dispositivi medici
+Strutture SSN
+📊 Struttura reale del 730
+Il Quadro E è diviso in:
+Sezione I → detrazioni 19–90%
+Sezione II → deduzioni
+Sezione III → bonus edilizi
+Sezione V → affitti
+🔹 4. STRUTTURA PERFETTA PER APP (IMPORTANTISSIMO)
+Questa è la cosa che ti serve davvero 👇
+Ogni spesa deve avere:
+- categoria
+- sottocategoria
+- percentuale detrazione/deduzione
+- limite massimo
+- franchigia
+- obbligo tracciabilità (true/false)
+- documenti richiesti
+- codice 730 (rigo/quadro)
+🎯 RISULTATO
+Questa versione:
+è completa (livello Agenzia Entrate)
+NON ha duplicazioni
+è già strutturata per:
+database
+OCR validation
+logica fiscale automatica

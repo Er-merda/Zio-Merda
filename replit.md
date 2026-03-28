@@ -24,7 +24,10 @@ pnpm workspace monorepo using TypeScript. This is a complete **Modello 730** Ita
 - **OCR processing**: Tesseract.js extracts amounts, dates, codice fiscale, keywords
 - **Manual input + verification**: Compares OCR data vs user input, shows mismatch errors
 - **Fiscal validation**: Italian 2025 tax rules — detrazioni (19%), deduzioni, IRPEF brackets
-- **Category system**: 20+ fiscal categories (spese sanitarie, mutuo, assicurazioni, etc.)
+- **Hierarchical category system**: 11 macrocategories × 40+ subcategories; 3-step upload flow (macro → sub → upload)
+- **Auto-classification**: `autoClassifyFromOcr()` uses keyword scoring to suggest the correct subcategory from OCR text
+- **Category validation**: `validateDocumentCategory()` cross-checks document content vs selected category; severity ok/warning/error
+- **Categories API**: `GET /api/categories`, `POST /api/categories/classify`, `POST /api/categories/validate-placement`
 - **730 calculator**: IRPEF calculation (23%/35%/43%) with deductions
 - **Document archive**: View/manage all uploaded documents
 - **Tax summary**: Full riepilogo with per-category totals
