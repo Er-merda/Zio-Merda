@@ -1,8 +1,8 @@
 import { Router, type IRouter } from "express";
 import { db } from "@workspace/db";
-import { expensesTable } from "@workspace/db/schema";
+import { expensesTable, dependentsTable, documentsTable } from "@workspace/db/schema";
 import { eq } from "drizzle-orm";
-import { getRuleForCategory, calculateDeductibleAmount, validateDocumentCategory, getSubcategoryByKey } from "../lib/fiscal-rules.js";
+import { getRuleForCategory, calculateDeductibleAmount, validateDocumentCategory, getSubcategoryByKey, classifyBeneficiary } from "../lib/fiscal-rules.js";
 
 const router: IRouter = Router();
 
@@ -26,45 +26,25 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const { documentId, category, subcategory, description, amount, expenseDate, codiceFiscale, ocrAmount, ocrDescription } = req.body;
+    const {
+      documentId, category, subcategory, description, amount,
+      expenseDate, codiceFiscale, ocrAmount, ocrDescription,
+      childCodiceFiscale, splitPercentage,
+    } = req.body;
+
     if (!category || !description || amount === undefined) {
       return res.status(400).json({ error: "bad_request", message: "Campi obbligatori mancanti" });
     }
 
-    let validationStatus = "pending";
-    let validationMessage: string | null = null;
-    let fiscalType: string | null = null;
-    let deductibleAmount: number | null = null;
-
-    if (ocrAmount !== undefined && ocrAmount !== null) {
-      const diff = Math.abs(ocrAmount - amount);
-      if (diff > 0.5) {
-        validationStatus = "warning";
-        validationMessage = `Importo non corrispondente: OCR rileva €${ocrAmount.toFixed(2)} ma hai inserito €${parseFloat(amount).toFixed(2)}`;
-      }
-    }
-
-    if (ocrDescription && description) {
-      const ocrLower = ocrDescription.toLowerCase();
-      const descLower = description.toLowerCase();
-      const hasOverlap = descLower.split(" ").some(word => word.length > 3 && ocrLower.includes(word));
-      if (!hasOverlap && validationStatus === "pending") {
-        validationStatus = "warning";
-        validationMessage = "Descrizione incoerente con il documento OCR";
-      }
-    }
-
     const rule = getRuleForCategory(category);
-    if (rule) {
-      fiscalType = rule.fiscalType;
-      deductibleAmount = calculateDeductibleAmount(parseFloat(amount), rule);
-      if (validationStatus === "pending") {
-        validationStatus = "valid";
-      }
-    } else {
-      fiscalType = "da_verificare";
-      validationStatus = "pending";
-    }
+    const fiscalType = rule?.fiscalType ?? "da_verificare";
+    const deductibleAmount = rule ? calculateDeductibleAmount(parseFloat(amount), rule) : null;
+    const validationStatus = rule ? "valid" : "pending";
+    const validationMessage: string | null = null;
+
+    // Determine beneficiary type (preliminary, full check happens in /validate)
+    const beneficiaryType = childCodiceFiscale ? "figlio" : "personale";
+    const split = splitPercentage ?? (childCodiceFiscale ? 50 : 100);
 
     const [expense] = await db.insert(expensesTable).values({
       documentId: documentId || null,
@@ -74,12 +54,15 @@ router.post("/", async (req, res) => {
       amount: parseFloat(amount),
       expenseDate: expenseDate || null,
       codiceFiscale: codiceFiscale || null,
-      ocrAmount: ocrAmount !== undefined ? parseFloat(ocrAmount) : null,
+      ocrAmount: ocrAmount !== undefined && ocrAmount !== null ? parseFloat(ocrAmount) : null,
       ocrDescription: ocrDescription || null,
       validationStatus,
       validationMessage,
       fiscalType,
       deductibleAmount,
+      beneficiaryType,
+      childCodiceFiscale: childCodiceFiscale || null,
+      splitPercentage: split,
     }).returning();
 
     res.status(201).json(serializeExpense(expense));
@@ -152,7 +135,6 @@ router.post("/:id/validate", async (req, res) => {
     const [expense] = await db.select().from(expensesTable).where(eq(expensesTable.id, id));
     if (!expense) return res.status(404).json({ error: "not_found", message: "Spesa non trovata" });
 
-    const { documentsTable } = await import("@workspace/db/schema");
     let ocrText = "";
     let ocrKeywords: string[] = [];
 
@@ -187,9 +169,31 @@ router.post("/:id/validate", async (req, res) => {
       categoryValidation = validateDocumentCategory(expense.category, ocrText, ocrKeywords);
     }
 
+    // Check figlio a carico
+    const allDependents = await db.select().from(dependentsTable);
+    const beneficiaryCheck = classifyBeneficiary(
+      expense.category,
+      expense.childCodiceFiscale ?? null,
+      expense.splitPercentage ?? 100,
+      allDependents.map(d => ({
+        codiceFiscale: d.codiceFiscale,
+        nome: d.nome,
+        cognome: d.cognome,
+        eta: d.eta,
+        mesiCarico: d.mesiCarico,
+        percentualeCarico: d.percentualeCarico,
+      }))
+    );
+
     if (!rule) {
       message = "Categoria non riconosciuta nel sistema fiscale — verifica manualmente";
       fiscalType = "da_verificare";
+    } else if (!beneficiaryCheck.isValid) {
+      // Figlio non trovato tra i familiari a carico
+      isValid = false;
+      fiscalType = rule.fiscalType;
+      deductibleAmount = 0;
+      message = beneficiaryCheck.message;
     } else if (categoryValidation.severity === "error" && !categoryValidation.isCorrectCategory) {
       isValid = false;
       fiscalType = rule.fiscalType;
@@ -211,26 +215,32 @@ router.post("/:id/validate", async (req, res) => {
     } else {
       isValid = true;
       fiscalType = rule.fiscalType;
+      const split = beneficiaryCheck.splitPercentage / 100;
       if (rule.maxAmount && expense.amount > rule.maxAmount) {
-        deductibleAmount = calculateDeductibleAmount(rule.maxAmount, rule);
+        deductibleAmount = calculateDeductibleAmount(rule.maxAmount, rule) * split;
         const tipo = rule.fiscalType === "detraibile" ? "detrazione" : "deduzione";
         message = `Limite massimo superato (€${rule.maxAmount.toFixed(2)}). ${tipo} calcolata sul massimo: €${deductibleAmount.toFixed(2)}`;
       } else {
-        deductibleAmount = calculateDeductibleAmount(expense.amount, rule);
+        deductibleAmount = calculateDeductibleAmount(expense.amount, rule) * split;
         const tipo = rule.fiscalType === "detraibile" ? "Detrazione" : "Deduzione";
         const pct = rule.percentage || 0;
         message = `✅ ${tipo} del ${pct}% — risparmio fiscale: €${deductibleAmount.toFixed(2)}`;
-        if (categoryValidation.severity === "warning") {
-          message += ` ⚠️ ${categoryValidation.message}`;
-        }
-        if (sub?.requiresTracciabilita) {
-          message += ` — Ricorda: il pagamento deve essere tracciabile (no contanti).`;
-        }
+        if (beneficiaryCheck.message) message += ` · ${beneficiaryCheck.message}`;
+        if (categoryValidation.severity === "warning") message += ` ⚠️ ${categoryValidation.message}`;
+        if (sub?.requiresTracciabilita) message += ` — Pagamento tracciabile richiesto (no contanti).`;
       }
     }
 
     await db.update(expensesTable)
-      .set({ validationStatus: isValid ? "valid" : "invalid", validationMessage: message, fiscalType, deductibleAmount, updatedAt: new Date() })
+      .set({
+        validationStatus: isValid ? "valid" : "invalid",
+        validationMessage: message,
+        fiscalType,
+        deductibleAmount,
+        beneficiaryType: beneficiaryCheck.beneficiaryType,
+        splitPercentage: beneficiaryCheck.splitPercentage,
+        updatedAt: new Date(),
+      })
       .where(eq(expensesTable.id, id));
 
     res.json({
@@ -244,6 +254,7 @@ router.post("/:id/validate", async (req, res) => {
       ocrMismatch,
       ocrMismatchDetails,
       categoryCheck: categoryValidation,
+      beneficiaryCheck,
       requiredDocs: sub?.requiredDocs || [],
       quadro730: sub?.quadro730 || rule?.quadro730 || null,
     });

@@ -17,6 +17,9 @@ export const expensesTable = pgTable("expenses", {
   validationMessage: text("validation_message"),
   fiscalType: text("fiscal_type"),
   deductibleAmount: real("deductible_amount"),
+  beneficiaryType: text("beneficiary_type").default("personale"),
+  childCodiceFiscale: text("child_codice_fiscale"),
+  splitPercentage: real("split_percentage").default(100),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

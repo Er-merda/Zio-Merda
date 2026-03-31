@@ -650,3 +650,106 @@ export function validateDocumentCategory(
     suggestedMacro: classification.suggestedMacro || undefined,
   };
 }
+
+// ─── CLASSIFICAZIONE BENEFICIARIO (Figli a carico) ───────────────────────────
+
+export type BeneficiaryType = "personale" | "sanitaria_figlio" | "figlio_a_carico";
+
+// Sottocategorie sanitarie: detraibili anche se il figlio NON è a carico
+const MEDICAL_SUBCATEGORY_KEYS = new Set([
+  "medico_base", "specialistica", "farmaci", "analisi", "ricovero",
+  "dispositivi_medici", "terapie_riabilitative", "veterinarie",
+]);
+
+// Sottocategorie che richiedono il figlio A CARICO per essere detraibili
+const REQUIRES_DEPENDENT_CHILD_KEYS = new Set([
+  "iscrizione_sportiva", "palestre_piscine",
+  "infanzia_secondaria", "universita_pubblica", "universita_privata",
+  "master_formazione", "asilo_nido",
+  "abbonamento_trasporto",
+]);
+
+export interface Dependent {
+  codiceFiscale: string;
+  nome?: string;
+  cognome?: string;
+  eta: number;
+  mesiCarico: number;
+  percentualeCarico: number;
+}
+
+export interface BeneficiaryClassification {
+  beneficiaryType: BeneficiaryType;
+  splitPercentage: number;
+  quadro730: string | null;
+  isValid: boolean;
+  message: string;
+}
+
+export function classifyBeneficiary(
+  subcategoryKey: string,
+  childCf: string | null,
+  requestedSplit: number,
+  dependents: Dependent[]
+): BeneficiaryClassification {
+  const sub = getSubcategoryByKey(subcategoryKey);
+  const quadro730 = sub?.quadro730 ?? null;
+
+  // Nessun figlio associato → spesa personale
+  if (!childCf) {
+    return { beneficiaryType: "personale", splitPercentage: 100, quadro730, isValid: true, message: "" };
+  }
+
+  // Spesa sanitaria per figlio: detraibile sempre, anche se non a carico
+  if (MEDICAL_SUBCATEGORY_KEYS.has(subcategoryKey)) {
+    const split = requestedSplit > 0 ? requestedSplit : 50;
+    return {
+      beneficiaryType: "sanitaria_figlio",
+      splitPercentage: split,
+      quadro730,
+      isValid: true,
+      message: `Spesa sanitaria per figlio (CF: ${childCf}) — attribuita al ${split}% a questo dichiarante.`,
+    };
+  }
+
+  // Altre spese per figlio: richiedono il figlio A CARICO
+  if (REQUIRES_DEPENDENT_CHILD_KEYS.has(subcategoryKey)) {
+    const dep = dependents.find(d => d.codiceFiscale.toUpperCase() === childCf.toUpperCase());
+
+    if (!dep) {
+      return {
+        beneficiaryType: "figlio_a_carico",
+        splitPercentage: 0,
+        quadro730,
+        isValid: false,
+        message: `⚠️ Figlio non trovato tra i familiari a carico (CF: ${childCf}). Inserisci prima il figlio nella sezione "Familiari a carico" del tuo profilo oppure aggiungi questa spesa nel 730 del genitore che lo ha a carico.`,
+      };
+    }
+
+    const maxReddito = dep.eta <= 24 ? 4000 : 2840.51;
+    const limitLabel = dep.eta <= 24 ? "€4.000" : "€2.840,51";
+
+    if (dep.percentualeCarico === 0) {
+      return {
+        beneficiaryType: "figlio_a_carico",
+        splitPercentage: 0,
+        quadro730,
+        isValid: false,
+        message: `⚠️ Il figlio ${childCf} risulta a carico 0% in questo 730. Aggiungi questa spesa nel 730 del genitore che lo ha a carico.`,
+      };
+    }
+
+    const split = requestedSplit > 0 ? Math.min(requestedSplit, dep.percentualeCarico) : dep.percentualeCarico;
+
+    return {
+      beneficiaryType: "figlio_a_carico",
+      splitPercentage: split,
+      quadro730,
+      isValid: true,
+      message: `Spesa per figlio a carico (CF: ${childCf}, ${dep.mesiCarico} mesi, ${dep.percentualeCarico}% carico) — attribuita al ${split}% a questo dichiarante. Limite reddito figlio: ${limitLabel}.`,
+    };
+  }
+
+  // Categoria non nella lista specifica → trattata come personale
+  return { beneficiaryType: "personale", splitPercentage: 100, quadro730, isValid: true, message: "" };
+}

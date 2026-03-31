@@ -20,8 +20,19 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import {
   FileText, CheckCircle2, AlertCircle, Loader2, ScanLine,
-  ArrowRight, XCircle, Info, ShieldCheck
+  ArrowRight, XCircle, Info, ShieldCheck, Users
 } from "lucide-react";
+
+const BASE_URL = import.meta.env.BASE_URL?.replace(/\/$/, "") || "";
+
+interface Dependent { id: number; nome: string; cognome: string; codiceFiscale: string; eta: number; }
+function useDependents() {
+  const [deps, setDeps] = useState<Dependent[]>([]);
+  useEffect(() => {
+    fetch(`${BASE_URL}/api/dependents`).then(r => r.ok ? r.json() : []).then(setDeps).catch(() => {});
+  }, []);
+  return deps;
+}
 
 const expenseSchema = z.object({
   description: z.string().min(2, "Descrizione obbligatoria"),
@@ -62,6 +73,11 @@ export default function OcrVerify() {
   const [isExtracting, setIsExtracting] = useState(true);
   const [validationResult, setValidationResult] = useState<ValidationResult | null>(null);
   const [showValidation, setShowValidation] = useState(false);
+
+  const deps = useDependents();
+  const [forChild, setForChild] = useState(false);
+  const [childCf, setChildCf] = useState("");
+  const [splitPct, setSplitPct] = useState(50);
 
   const form = useForm<ExpenseFormValues>({
     resolver: zodResolver(expenseSchema),
@@ -105,7 +121,9 @@ export default function OcrVerify() {
           codiceFiscale: values.codiceFiscale || null,
           ocrAmount: ocrResult?.extractedAmount ?? null,
           ocrDescription: ocrResult?.extractedDescription ?? null,
-        }
+          childCodiceFiscale: forChild && childCf ? childCf.toUpperCase() : null,
+          splitPercentage: forChild ? splitPct : 100,
+        } as any
       });
 
       const result = await validateMutation.mutateAsync({ id: expense.id }) as unknown as ValidationResult;
@@ -363,6 +381,68 @@ export default function OcrVerify() {
                       </AlertDescription>
                     </Alert>
                   )}
+
+                  {/* Figlio a carico toggle */}
+                  <div className="border border-border rounded-xl p-3 space-y-3 bg-gray-50">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        className="w-4 h-4 accent-primary"
+                        checked={forChild}
+                        onChange={e => setForChild(e.target.checked)}
+                      />
+                      <Users className="w-4 h-4 text-primary" />
+                      <span className="text-sm font-medium">Questa spesa è per un figlio/familiare a carico</span>
+                    </label>
+
+                    {forChild && (
+                      <div className="space-y-3 pt-1">
+                        {deps.length > 0 ? (
+                          <div className="space-y-1">
+                            <Label className="text-xs">Seleziona familiare</Label>
+                            <select
+                              className="w-full h-9 border border-border rounded-lg text-sm px-2 bg-white"
+                              value={childCf}
+                              onChange={e => setChildCf(e.target.value)}
+                            >
+                              <option value="">-- Seleziona --</option>
+                              {deps.map(d => (
+                                <option key={d.id} value={d.codiceFiscale}>
+                                  {d.nome} {d.cognome} (CF: {d.codiceFiscale}, {d.eta} anni)
+                                </option>
+                              ))}
+                              <option value="__manuale__">Inserisci CF manualmente</option>
+                            </select>
+                          </div>
+                        ) : null}
+
+                        {(deps.length === 0 || childCf === "__manuale__") && (
+                          <div className="space-y-1">
+                            <Label className="text-xs">Codice fiscale del familiare</Label>
+                            <Input
+                              className="h-9 text-sm font-mono uppercase"
+                              placeholder="es. RSSMRI80A01H501Q"
+                              value={childCf === "__manuale__" ? "" : childCf}
+                              onChange={e => setChildCf(e.target.value.toUpperCase())}
+                            />
+                          </div>
+                        )}
+
+                        <div className="space-y-1">
+                          <Label className="text-xs">Percentuale attribuita a questo dichiarante: {splitPct}%</Label>
+                          <input
+                            type="range" min="0" max="100" step="5"
+                            value={splitPct}
+                            onChange={e => setSplitPct(Number(e.target.value))}
+                            className="w-full accent-primary"
+                          />
+                          <p className="text-xs text-muted-foreground">
+                            Ripartizione standard: 50% per genitore. L'altro genitore dichiara il restante {100 - splitPct}%.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
                   <Button
                     data-testid="button-validate"
