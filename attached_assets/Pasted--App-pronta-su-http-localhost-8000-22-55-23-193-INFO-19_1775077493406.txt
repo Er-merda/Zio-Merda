@@ -1,0 +1,1711 @@
+  App pronta su http://localhost:8000
+======================================
+[22:55:23.193] INFO (1900): Server listening at http://localhost:8000
+    port: 8000
+[22:56:39.990] INFO (1900): request completed
+    req: {
+      "id": 1,
+      "method": "GET",
+      "url": "/"
+    }
+    res: {
+      "statusCode": 200
+    }
+    responseTime: 53
+[22:56:40.048] INFO (1900): request completed
+    req: {
+      "id": 3,
+      "method": "GET",
+      "url": "/assets/index-tpnmSfMC.css"
+    }
+    res: {
+      "statusCode": 200
+    }
+    responseTime: 14
+[22:56:40.053] INFO (1900): request completed
+    req: {
+      "id": 2,
+      "method": "GET",
+      "url": "/assets/index-B6Zp3Zom.js"
+    }
+    res: {
+      "statusCode": 200
+    }
+    responseTime: 56
+[22:56:40.462] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 4,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:56:40.467] INFO (1900): request errored
+    req: {
+      "id": 4,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 18
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:40.476] ERROR (1900): Error listing documents
+    req: {
+      "id": 5,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:56:40.477] INFO (1900): request errored
+    req: {
+      "id": 5,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 3
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:40.479] ERROR (1900): Error listing expenses
+    req: {
+      "id": 6,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: expenses: no such table: expenses",
+      "stack":
+          Error: Failed query: select "id", "document_id", "category", "subcategory", "description", "amount", "expense_date", "codice_fiscale", "ocr_amount", "ocr_description", "validation_status", "validation_message", "fiscal_type", "deductible_amount", "beneficiary_type", "child_codice_fiscale", "split_percentage", "created_at", "updated_at" from "expenses" order by "expenses"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65834:22
+          caused by: LibsqlError: SQLITE_ERROR: no such table: expenses
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: expenses
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"",
+      "params": []
+    }
+[22:56:40.480] INFO (1900): request errored
+    req: {
+      "id": 6,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:40.856] INFO (1900): request completed
+    req: {
+      "id": 7,
+      "method": "GET",
+      "url": "/favicon.svg"
+    }
+    res: {
+      "statusCode": 200
+    }
+    responseTime: 25
+[22:56:42.211] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 8,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:56:42.212] INFO (1900): request errored
+    req: {
+      "id": 8,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 10
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:42.215] ERROR (1900): Error listing documents
+    req: {
+      "id": 9,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:56:42.216] INFO (1900): request errored
+    req: {
+      "id": 9,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:42.230] ERROR (1900): Error listing expenses
+    req: {
+      "id": 10,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: expenses: no such table: expenses",
+      "stack":
+          Error: Failed query: select "id", "document_id", "category", "subcategory", "description", "amount", "expense_date", "codice_fiscale", "ocr_amount", "ocr_description", "validation_status", "validation_message", "fiscal_type", "deductible_amount", "beneficiary_type", "child_codice_fiscale", "split_percentage", "created_at", "updated_at" from "expenses" order by "expenses"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65834:22
+          caused by: LibsqlError: SQLITE_ERROR: no such table: expenses
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: expenses
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"",
+      "params": []
+    }
+[22:56:42.235] INFO (1900): request errored
+    req: {
+      "id": 10,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 6
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:44.223] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 11,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:56:44.224] INFO (1900): request errored
+    req: {
+      "id": 11,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:44.234] ERROR (1900): Error listing documents
+    req: {
+      "id": 12,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:56:44.234] INFO (1900): request errored
+    req: {
+      "id": 12,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 1
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:44.258] ERROR (1900): Error listing expenses
+    req: {
+      "id": 13,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: expenses: no such table: expenses",
+      "stack":
+          Error: Failed query: select "id", "document_id", "category", "subcategory", "description", "amount", "expense_date", "codice_fiscale", "ocr_amount", "ocr_description", "validation_status", "validation_message", "fiscal_type", "deductible_amount", "beneficiary_type", "child_codice_fiscale", "split_percentage", "created_at", "updated_at" from "expenses" order by "expenses"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65834:22
+          caused by: LibsqlError: SQLITE_ERROR: no such table: expenses
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: expenses
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"",
+      "params": []
+    }
+[22:56:44.261] INFO (1900): request errored
+    req: {
+      "id": 13,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 5
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:48.232] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 14,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:56:48.232] INFO (1900): request errored
+    req: {
+      "id": 14,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:48.249] ERROR (1900): Error listing documents
+    req: {
+      "id": 15,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:56:48.250] INFO (1900): request errored
+    req: {
+      "id": 15,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:48.332] ERROR (1900): Error listing expenses
+    req: {
+      "id": 16,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: expenses: no such table: expenses",
+      "stack":
+          Error: Failed query: select "id", "document_id", "category", "subcategory", "description", "amount", "expense_date", "codice_fiscale", "ocr_amount", "ocr_description", "validation_status", "validation_message", "fiscal_type", "deductible_amount", "beneficiary_type", "child_codice_fiscale", "split_percentage", "created_at", "updated_at" from "expenses" order by "expenses"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65834:22
+          caused by: LibsqlError: SQLITE_ERROR: no such table: expenses
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: expenses
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"",
+      "params": []
+    }
+[22:56:48.333] INFO (1900): request errored
+    req: {
+      "id": 16,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:54.575] ERROR (1900): Error listing expenses
+    req: {
+      "id": 17,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: expenses: no such table: expenses",
+      "stack":
+          Error: Failed query: select "id", "document_id", "category", "subcategory", "description", "amount", "expense_date", "codice_fiscale", "ocr_amount", "ocr_description", "validation_status", "validation_message", "fiscal_type", "deductible_amount", "beneficiary_type", "child_codice_fiscale", "split_percentage", "created_at", "updated_at" from "expenses" order by "expenses"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65834:22
+          caused by: LibsqlError: SQLITE_ERROR: no such table: expenses
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: expenses
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"",
+      "params": []
+    }
+[22:56:54.575] INFO (1900): request errored
+    req: {
+      "id": 17,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 3
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:55.647] ERROR (1900): Error listing expenses
+    req: {
+      "id": 18,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: expenses: no such table: expenses",
+      "stack":
+          Error: Failed query: select "id", "document_id", "category", "subcategory", "description", "amount", "expense_date", "codice_fiscale", "ocr_amount", "ocr_description", "validation_status", "validation_message", "fiscal_type", "deductible_amount", "beneficiary_type", "child_codice_fiscale", "split_percentage", "created_at", "updated_at" from "expenses" order by "expenses"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65834:22
+          caused by: LibsqlError: SQLITE_ERROR: no such table: expenses
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: expenses
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"document_id\", \"category\", \"subcategory\", \"description\", \"amount\", \"expense_date\", \"codice_fiscale\", \"ocr_amount\", \"ocr_description\", \"validation_status\", \"validation_message\", \"fiscal_type\", \"deductible_amount\", \"beneficiary_type\", \"child_codice_fiscale\", \"split_percentage\", \"created_at\", \"updated_at\" from \"expenses\" order by \"expenses\".\"created_at\"",
+      "params": []
+    }
+[22:56:55.652] INFO (1900): request errored
+    req: {
+      "id": 18,
+      "method": "GET",
+      "url": "/api/expenses"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 6
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:57.672] ERROR (1900): Error listing documents
+    req: {
+      "id": 19,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:56:57.672] INFO (1900): request errored
+    req: {
+      "id": 19,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 13
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:56:58.756] ERROR (1900): Error listing documents
+    req: {
+      "id": 20,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:56:58.757] INFO (1900): request errored
+    req: {
+      "id": 20,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:00.761] ERROR (1900): Error listing documents
+    req: {
+      "id": 21,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:57:00.764] INFO (1900): request errored
+    req: {
+      "id": 21,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 3
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:02.226] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 22,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:57:02.227] INFO (1900): request errored
+    req: {
+      "id": 22,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 3
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:03.326] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 23,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:57:03.327] INFO (1900): request errored
+    req: {
+      "id": 23,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:05.338] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 24,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:57:05.340] INFO (1900): request errored
+    req: {
+      "id": 24,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 6
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:09.348] ERROR (1900): Error getting tax summary
+    req: {
+      "id": 25,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?\nparams: 1: SQLITE_ERROR: no such table: user_profiles: no such table: user_profiles",
+      "stack":
+          Error: Failed query: select "id", "nome", "cognome", "codice_fiscale", "anno_fiscale", "reddito_lavoro", "reddito_affitti", "reddito_altro", "email", "created_at", "updated_at" from "user_profiles" limit ?
+          params: 1
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:66065:23
+          caused by: LibsqlError: SQLITE_ERROR: no such table: user_profiles
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: user_profiles
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"nome\", \"cognome\", \"codice_fiscale\", \"anno_fiscale\", \"reddito_lavoro\", \"reddito_affitti\", \"reddito_altro\", \"email\", \"created_at\", \"updated_at\" from \"user_profiles\" limit ?",
+      "params": [
+        1
+      ]
+    }
+[22:57:09.354] INFO (1900): request errored
+    req: {
+      "id": 25,
+      "method": "GET",
+      "url": "/api/calculator/summary"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 6
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:12.964] ERROR (1900): Error listing documents
+    req: {
+      "id": 26,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:57:12.965] INFO (1900): request errored
+    req: {
+      "id": 26,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 10
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:14.025] ERROR (1900): Error listing documents
+    req: {
+      "id": 27,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:57:14.026] INFO (1900): request errored
+    req: {
+      "id": 27,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 3
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:16.035] ERROR (1900): Error listing documents
+    req: {
+      "id": 28,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:57:16.036] INFO (1900): request errored
+    req: {
+      "id": 28,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+[22:57:20.051] ERROR (1900): Error listing documents
+    req: {
+      "id": 29,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    err: {
+      "type": "_DrizzleQueryError",
+      "message": "Failed query: select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"\nparams: : SQLITE_ERROR: no such table: documents: no such table: documents",
+      "stack":
+          Error: Failed query: select "id", "file_name", "file_type", "file_data", "category", "ocr_text", "ocr_confidence", "status", "created_at", "updated_at" from "documents" order by "documents"."created_at"
+          params: 
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52859:15)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:12)
+              at async LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:18)
+              at async file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:65714:18
+          caused by: LibsqlError: SQLITE_ERROR: no such table: documents
+              at mapSqliteError (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:434:16)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:337:15)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+              at SQLiteSelectBase.then (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:33594:21)
+          caused by: SqliteError: no such table: documents
+              at convertError (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:59:12)
+              at Database.prepare (/Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/libsql@0.5.29/node_modules/libsql/index.js:131:13)
+              at executeStmt (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:308:28)
+              at Sqlite3Client.execute (file:///Users/ernestospiritelli/Desktop/730app/node_modules/.pnpm/@libsql+client@0.17.2/node_modules/@libsql/client/lib-esm/sqlite3.js:82:16)
+              at file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53206:61
+              at LibSQLPreparedQuery.queryWithCache (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:52857:22)
+              at LibSQLPreparedQuery.values (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53204:23)
+              at LibSQLPreparedQuery.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:53147:29)
+              at SQLiteSelectBase.all (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51842:28)
+              at SQLiteSelectBase.execute (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:51851:17)
+      "query": "select \"id\", \"file_name\", \"file_type\", \"file_data\", \"category\", \"ocr_text\", \"ocr_confidence\", \"status\", \"created_at\", \"updated_at\" from \"documents\" order by \"documents\".\"created_at\"",
+      "params": []
+    }
+[22:57:20.052] INFO (1900): request errored
+    req: {
+      "id": 29,
+      "method": "GET",
+      "url": "/api/documents"
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 2
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28266:45)
+              at ServerResponse.onResponseComplete (file:///Users/ernestospiritelli/Desktop/730app/artifacts/api-server/dist/index.mjs:28316:18)
+              at ServerResponse.emit (node:events:520:35)
+              at onFinish (node:_http_outgoing:1026:10)
+              at callback (node:internal/streams/writable:764:21)
+              at afterWrite (node:internal/streams/writable:708:5)
+              at afterWriteTick (node:internal/streams/writable:694:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+

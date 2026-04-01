@@ -16,6 +16,9 @@ if errorlevel 1 (
   call npm install -g pnpm
 )
 
+rem Percorso assoluto del database
+set SQLITE_PATH=%CD%\modello730.db
+
 echo [1/4] Installazione dipendenze...
 call pnpm install --no-frozen-lockfile
 

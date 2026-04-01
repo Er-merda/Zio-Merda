@@ -17,6 +17,9 @@ if ! command -v pnpm &>/dev/null; then
   npm install -g pnpm
 fi
 
+# Percorso assoluto del database (usato sia da push-sqlite che dal server)
+export SQLITE_PATH="$(pwd)/modello730.db"
+
 echo "[1/4] Installazione dipendenze..."
 pnpm install --no-frozen-lockfile
 
