@@ -30,6 +30,9 @@ async function buildAll() {
     external: [
       "*.node",
       "sharp",
+      "@libsql/client",
+      "@libsql/client-wasm",
+      "libsql",
       "better-sqlite3",
       "sqlite3",
       "canvas",
