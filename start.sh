@@ -18,7 +18,7 @@ if ! command -v pnpm &>/dev/null; then
 fi
 
 echo "[1/4] Installazione dipendenze..."
-pnpm install
+pnpm install --no-frozen-lockfile
 
 echo "[2/4] Compilazione interfaccia grafica..."
 export PORT=8000

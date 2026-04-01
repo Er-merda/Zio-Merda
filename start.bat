@@ -17,7 +17,7 @@ if errorlevel 1 (
 )
 
 echo [1/4] Installazione dipendenze...
-call pnpm install
+call pnpm install --no-frozen-lockfile
 
 echo [2/4] Compilazione interfaccia grafica...
 set PORT=8000
