@@ -25,7 +25,7 @@ PASSO 1 – Apri il terminale nella cartella del progetto
 PASSO 2 – Avvia l'app con un solo comando
 
   Su Mac / Linux:
-    chmod +x start.sh
+    chmod +x start.sh stop.sh
     ./start.sh
 
   Su Windows:
@@ -35,6 +35,21 @@ PASSO 2 – Avvia l'app con un solo comando
 
 L'app si apre automaticamente su:
   http://localhost:8000
+
+
+ARRESTO DELL'APPLICAZIONE
+--------------------------
+Per fermare il server in modo sicuro, apri un secondo terminale nella
+cartella del progetto e lancia:
+
+  Su Mac / Linux:
+    ./stop.sh
+
+  Su Windows:
+    Premi CTRL+C nella finestra del terminale dove gira start.bat
+
+In alternativa, su Mac/Linux puoi sempre premere CTRL+C direttamente
+nel terminale dove è in esecuzione start.sh.
 
 
 NOTE
@@ -47,5 +62,3 @@ NOTE
 
 - Non è richiesta alcuna configurazione aggiuntiva, nessun servizio esterno,
   nessuna variabile d'ambiente, nessun account.
-
-- Per fermare l'app: premi CTRL+C nel terminale.
