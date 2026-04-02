@@ -46,7 +46,8 @@ cartella del progetto e lancia:
     ./stop.sh
 
   Su Windows:
-    Premi CTRL+C nella finestra del terminale dove gira start.bat
+    Doppio click su stop.bat
+    oppure da cmd: stop.bat
 
 In alternativa, su Mac/Linux puoi sempre premere CTRL+C direttamente
 nel terminale dove è in esecuzione start.sh.
